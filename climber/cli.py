@@ -32,7 +32,7 @@ def _run_script(root: str, script: str, extra_args: list[str]) -> int:
     path = os.path.join(root, script)
     cmd = [sys.executable, path] + extra_args
     print("\n▶ " + " ".join(cmd))
-    return subprocess.run(cmd, cwd=root).returncode
+    return subprocess.run(cmd, cwd=root, check=False).returncode
 
 
 def _cmd_run(args: argparse.Namespace) -> int:
