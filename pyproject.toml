@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "climber"
+version = "0.1.0"
+description = "Mining the Hugging Face ecosystem: embodied-AI leaderboard, trending history, and follow-network analysis."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "requests",
+    "beautifulsoup4",
+]
+
+[project.optional-dependencies]
+dev = ["ruff"]
+
+[project.scripts]
+climber = "climber.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["climber*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+# Legacy workflow scripts are vendored as-is; lint only the package and tests.
+extend-exclude = ["tools", "third-party"]

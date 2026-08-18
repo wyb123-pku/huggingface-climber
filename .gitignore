@@ -1,0 +1,82 @@
+# Operating systems and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python bytecode and build artifacts
+__pycache__/
+*.py[codz]
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+
+# Virtual environments and local environment files
+.env
+.env.*
+!.env.example
+.venv/
+env/
+venv/
+
+# Test, lint, type-check, and notebook caches
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.ipynb_checkpoints/
+
+# Logs and local job state
+*.log
+logs/
+*.pid
+
+# Large or generated project artifacts
+checkpoints/*
+!checkpoints/README.md
+
+# Data: default ignored, whitelist human-curated assets
+data/*
+!data/README.md
+!data/verification_results.json
+!data/pool.json
+
+# Outputs: default ignored, whitelist showcase deliverables
+outputs/*
+!outputs/README.md
+!outputs/embodied/
+!outputs/embodied/*
+!outputs/pku/
+!outputs/pku/*
+!outputs/trending/
+!outputs/trending/*
+
+# Common model and array formats
+*.ckpt
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+
+# Credentials and local overrides
+credentials/
+secrets/
+configs/local/
+
+# --- Project-specific: scrapers & generated data ---
+*.db
+*.sqlite3
+cache/
+.final_cache.json
+meta.json
+archive/
+pku_network_data.js

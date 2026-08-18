@@ -1,0 +1,468 @@
+{
+  "generated_at": "2026-08-18 16:55:39",
+  "strategy": "HF-only: 24 tags(3 tiers) + competitiveness filter + semantic filter + org merge + min-max score(tr=0.45,dl=0.30,lk=0.25, no github stars)",
+  "pool_stats": {
+    "total_unique": 7840,
+    "after_competitive": 3249,
+    "after_semantic": 1260,
+    "projects": 652
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Alpamayo",
+      "category": "Physical AI 新旗舰",
+      "hf_url": "https://huggingface.co/nvidia/Alpamayo2-Super",
+      "github_url": "https://github.com/NVIDIA/Isaac-GR00T",
+      "downloads": 89053,
+      "likes": 644,
+      "trending": 9.0,
+      "score": 89.8,
+      "item_count": 3,
+      "item_ids": [
+        "nvidia/Alpamayo-1.5-10B",
+        "nvidia/Alpamayo-R1-10B",
+        "nvidia/Alpamayo2-Super"
+      ],
+      "tags": [
+        "alpamayo",
+        "alpamayo1_5",
+        "alpamayo2_super",
+        "alpamayo_r1",
+        "en",
+        "endpoints_compatible",
+        "robotics",
+        "safetensors"
+      ],
+      "desc": "NVIDIA 2026 年 Physical AI 新旗舰，今日领域内 trending 第 1。"
+    },
+    {
+      "rank": 2,
+      "name": "LeRobot",
+      "category": "框架·策略模型·数据集",
+      "hf_url": "https://huggingface.co/lerobot/smolvla_base",
+      "github_url": "https://github.com/huggingface/lerobot",
+      "downloads": 221282,
+      "likes": 1986,
+      "trending": 7.0,
+      "score": 85.4,
+      "item_count": 42,
+      "item_ids": [
+        "lerobot/smolvla_base",
+        "lerobot/smolvla_libero",
+        "HuggingFaceVLA/smolvla_libero",
+        "lerobot/smolvla_robotwin",
+        "lerobot/smolvla_libero_plus",
+        "lerobot/diffusion_pusht",
+        "lerobot/xvla-base",
+        "lerobot/xvla-libero"
+      ],
+      "tags": [
+        "abc-130k",
+        "act-policy",
+        "being-h05",
+        "bimanual",
+        "community",
+        "cross-embodiment",
+        "data visualization",
+        "diffusion-policy"
+      ],
+      "desc": "HuggingFace 官方开源机器人学习框架，托管 SmolVLA/π0/pi0.5 等权重全家桶（62 repo），领域内下载量与关注度双第一。"
+    },
+    {
+      "rank": 3,
+      "name": "GR00T-N1",
+      "category": "人形基座模型·数据",
+      "hf_url": "https://huggingface.co/nvidia/GR00T-N1.7-3B",
+      "github_url": "https://github.com/NVIDIA/Isaac-GR00T",
+      "downloads": 1857217,
+      "likes": 1564,
+      "trending": 4.0,
+      "score": 74.0,
+      "item_count": 49,
+      "item_ids": [
+        "nvidia/GR00T-N1.7-3B",
+        "nvidia/GR00T-N1.6-3B",
+        "nvidia/GR00T-N1.5-3B",
+        "nvidia/GR00T-N1.7-DROID",
+        "nvidia/GR00T-N1.6-BEHAVIOR1k",
+        "nvidia/GR00T-N1.6-fractal",
+        "nvidia/GR00T-N1.7-SimplerEnv-Fractal",
+        "nvidia/GR00T-N1.7-SimplerEnv-Bridge"
+      ],
+      "tags": [
+        "3d",
+        "3d-generation",
+        "3d-reconstruction",
+        "4d",
+        "asset-harvester",
+        "autonomous",
+        "autonomous-driving",
+        "bimanual"
+      ],
+      "desc": "NVIDIA 人形机器人通用基座模型（N1/N1.5/N1.6/N1.7 系列），配套仿真数据累计 172 万下载。"
+    },
+    {
+      "rank": 4,
+      "name": "xperience-10m",
+      "category": "具身体验数据集",
+      "hf_url": "https://huggingface.co/datasets/ropedia-ai/xperience-10m",
+      "github_url": "",
+      "downloads": 99668,
+      "likes": 232,
+      "trending": 5.0,
+      "score": 66.7,
+      "item_count": 1,
+      "item_ids": [
+        "ropedia-ai/xperience-10m"
+      ],
+      "tags": [
+        "3d",
+        "4d",
+        "audio",
+        "captions",
+        "depth",
+        "egocentric",
+        "embodied-ai",
+        "first-person"
+      ],
+      "desc": "1000 万帧第一人称具身体验数据，10 万下载 + 今日 trending 6。"
+    },
+    {
+      "rank": 5,
+      "name": "OpenVLA",
+      "category": "开源 VLA 模型",
+      "hf_url": "https://huggingface.co/openvla/openvla-7b",
+      "github_url": "https://github.com/openvla/openvla",
+      "downloads": 212294,
+      "likes": 389,
+      "trending": 4.0,
+      "score": 64.9,
+      "item_count": 14,
+      "item_ids": [
+        "openvla/openvla-7b",
+        "Sakits/openvla-oft-libero",
+        "moojink/openvla-7b-oft-finetuned-libero-goal",
+        "moojink/openvla-7b-oft-finetuned-libero-spatial",
+        "moojink/openvla-7b-oft-finetuned-libero-object",
+        "moojink/openvla-7b-oft-finetuned-libero-10",
+        "moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
+        "openvla/modified_libero_rlds"
+      ],
+      "tags": [
+        "custom_code",
+        "en",
+        "endpoints_compatible",
+        "feature-extraction",
+        "image-text-to-text",
+        "multimodal",
+        "openvla",
+        "openvla_oft"
+      ],
+      "desc": "最主流开源视觉-语言-动作模型，7B 参数，社区微调版本众多。"
+    },
+    {
+      "rank": 6,
+      "name": "prithivMLmods",
+      "category": "model+space",
+      "hf_url": "https://huggingface.co/prithivMLmods/Qwen-Image-Edit-Object-Manipulator",
+      "github_url": "",
+      "downloads": 918,
+      "likes": 225,
+      "trending": 5.0,
+      "score": 56.9,
+      "item_count": 2,
+      "item_ids": [
+        "prithivMLmods/Qwen-Image-Edit-Object-Manipulator",
+        "prithivMLmods/Alibaba-DAMO-Academy_RynnBrain1.1-2B-GGUF"
+      ],
+      "tags": [
+        "conversational",
+        "custom_code",
+        "egocentric",
+        "embodied-ai",
+        "en",
+        "endpoints_compatible",
+        "gguf",
+        "gradio"
+      ],
+      "desc": ""
+    },
+    {
+      "rank": 7,
+      "name": "IPEC-COMMUNITY",
+      "category": "dataset+model",
+      "hf_url": "https://huggingface.co/IPEC-COMMUNITY/EO-1-3B",
+      "github_url": "",
+      "downloads": 2102480,
+      "likes": 123,
+      "trending": 2,
+      "score": 55.9,
+      "item_count": 6,
+      "item_ids": [
+        "IPEC-COMMUNITY/EO-1-3B",
+        "IPEC-COMMUNITY/droid_lerobot",
+        "IPEC-COMMUNITY/language_table_lerobot",
+        "IPEC-COMMUNITY/FastUMI_100k_lerobot",
+        "IPEC-COMMUNITY/EO-Data1.5M",
+        "IPEC-COMMUNITY/spatialvla-4b-224-pt"
+      ],
+      "tags": [
+        "custom_code",
+        "droid",
+        "embodied ai",
+        "embodied-ai",
+        "embodied-reasoning",
+        "en",
+        "eo1",
+        "feature-extraction"
+      ],
+      "desc": ""
+    },
+    {
+      "rank": 8,
+      "name": "bones-studio",
+      "category": "dataset",
+      "hf_url": "https://huggingface.co/bones-studio/seed",
+      "github_url": "",
+      "downloads": 5164,
+      "likes": 206,
+      "trending": 4.0,
+      "score": 55.2,
+      "item_count": 1,
+      "item_ids": [
+        "bones-studio/seed"
+      ],
+      "tags": [
+        "annotated",
+        "bvh",
+        "dance",
+        "gesture",
+        "human-motion",
+        "humanoid-robotics",
+        "language-to-action",
+        "locomotion"
+      ],
+      "desc": ""
+    },
+    {
+      "rank": 9,
+      "name": "π0",
+      "category": "通用机器人策略模型",
+      "hf_url": "https://huggingface.co/physical-intelligence/fast",
+      "github_url": "https://github.com/allenzren/open-pi-zero",
+      "downloads": 78724,
+      "likes": 724,
+      "trending": 2.0,
+      "score": 54.9,
+      "item_count": 11,
+      "item_ids": [
+        "lerobot/pi0_base",
+        "lerobot/pi05_base",
+        "lerobot/pi05_libero_finetuned_v044",
+        "lerobot/pi0_libero_finetuned_v044",
+        "lerobot/pi05_libero_base",
+        "lerobot/pi0fast-libero-v044",
+        "lerobot/pi0fast-base",
+        "lerobot/pi0_old"
+      ],
+      "tags": [
+        "en",
+        "endpoints_compatible",
+        "eval-results",
+        "imitation-learning",
+        "lerobot",
+        "robotics",
+        "safetensors",
+        "tokenizer"
+      ],
+      "desc": "Physical Intelligence 通用机器人策略模型，权重经官方与 LeRobot 渠道分发。"
+    },
+    {
+      "rank": 10,
+      "name": "ACE-Data",
+      "category": "dataset",
+      "hf_url": "https://huggingface.co/ACERobotics/ACE-Data-0",
+      "github_url": "",
+      "downloads": 393,
+      "likes": 21,
+      "trending": 6.0,
+      "score": 52.5,
+      "item_count": 1,
+      "item_ids": [
+        "ACERobotics/ACE-Data-0"
+      ],
+      "tags": [
+        "3d",
+        "audio",
+        "egocentric",
+        "embodied-ai",
+        "human-object-interaction",
+        "human-scene-interaction",
+        "imitation-learning",
+        "long-horizon"
+      ],
+      "desc": ""
+    }
+  ],
+  "alternates": [
+    {
+      "rank": 11,
+      "name": "Alibaba-DAMO-Academy",
+      "category": "model",
+      "hf_url": "https://huggingface.co/Alibaba-DAMO-Academy/RynnValue-8B",
+      "github_url": "",
+      "downloads": 12119,
+      "likes": 133,
+      "trending": 3.0,
+      "score": 50.5,
+      "item_count": 14,
+      "item_ids": [
+        "Alibaba-DAMO-Academy/RynnValue-8B",
+        "Alibaba-DAMO-Academy/RynnValue-4B",
+        "Alibaba-DAMO-Academy/RynnBrain-8B",
+        "Alibaba-DAMO-Academy/RynnBrain1.1-2B",
+        "Alibaba-DAMO-Academy/RynnBrain-2B",
+        "Alibaba-DAMO-Academy/RynnBrain1.1-9B",
+        "Alibaba-DAMO-Academy/RynnBrain1.1-122B-A10B",
+        "Alibaba-DAMO-Academy/RynnBrain-30B-A3B"
+      ],
+      "tags": [
+        "conversational",
+        "custom_code",
+        "diffusers",
+        "diffusion",
+        "egocentric",
+        "embodied-ai",
+        "en",
+        "endpoints_compatible"
+      ],
+      "desc": ""
+    },
+    {
+      "rank": 12,
+      "name": "haodongli",
+      "category": "dataset+model",
+      "hf_url": "https://huggingface.co/haodongli/LDR",
+      "github_url": "",
+      "downloads": 176,
+      "likes": 15,
+      "trending": 6,
+      "score": 49.8,
+      "item_count": 2,
+      "item_ids": [
+        "haodongli/LDR",
+        "haodongli/LDR"
+      ],
+      "tags": [
+        "image-to-video",
+        "physical-ai",
+        "video-prediction",
+        "video-world-model"
+      ],
+      "desc": ""
+    },
+    {
+      "rank": 13,
+      "name": "jxu124",
+      "category": "dataset",
+      "hf_url": "https://huggingface.co/jxu124/OpenX-Embodiment",
+      "github_url": "",
+      "downloads": 24846,
+      "likes": 118,
+      "trending": 2.0,
+      "score": 46.6,
+      "item_count": 1,
+      "item_ids": [
+        "jxu124/OpenX-Embodiment"
+      ],
+      "tags": [
+        "robotics"
+      ],
+      "desc": ""
+    },
+    {
+      "rank": 14,
+      "name": "MolmoAct2",
+      "category": "动作-世界统一模型",
+      "hf_url": "https://huggingface.co/allenai/MolmoAct2",
+      "github_url": "https://github.com/allenai/MolmoAct",
+      "downloads": 92304,
+      "likes": 229,
+      "trending": 1.0,
+      "score": 46.5,
+      "item_count": 17,
+      "item_ids": [
+        "allenai/MolmoAct2-LIBERO",
+        "allenai/MolmoAct2-SO100_101",
+        "allenai/MolmoAct2-Think",
+        "allenai/MolmoAct2-Pretrain",
+        "allenai/MolmoAct2",
+        "allenai/MolmoAct2-DROID",
+        "allenai/MolmoAct2-BimanualYAM",
+        "allenai/MolmoAct2-LIBERO-LeRobot"
+      ],
+      "tags": [
+        "3d-point-tracking",
+        "benchmark",
+        "bimanual-yam",
+        "custom_code",
+        "depth-reasoning",
+        "droid",
+        "egocentric-video",
+        "embodied ai"
+      ],
+      "desc": "AI2 基于 Molmo 打造的动作模型，统一理解、生成与动作。"
+    },
+    {
+      "rank": 15,
+      "name": "RekaAI",
+      "category": "dataset",
+      "hf_url": "https://huggingface.co/RekaAI/CS2-10k",
+      "github_url": "",
+      "downloads": 111115,
+      "likes": 37,
+      "trending": 2.0,
+      "score": 45.9,
+      "item_count": 1,
+      "item_ids": [
+        "RekaAI/CS2-10k"
+      ],
+      "tags": [
+        "action-prediction",
+        "counter-strike",
+        "cs2",
+        "egocentric",
+        "first-person",
+        "gaming",
+        "imitation-learning",
+        "video"
+      ],
+      "desc": ""
+    },
+    {
+      "rank": 16,
+      "name": "AgiBot World",
+      "category": "开源具身数据集",
+      "hf_url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026",
+      "github_url": "",
+      "downloads": 48872,
+      "likes": 58,
+      "trending": 2.0,
+      "score": 45.7,
+      "item_count": 1,
+      "item_ids": [
+        "agibot-world/AgiBotWorld2026"
+      ],
+      "tags": [
+        "agibot",
+        "dual-arm",
+        "embodied-ai",
+        "imitation-learning",
+        "lerobot",
+        "real-world"
+      ],
+      "desc": "智元机器人开源真机遥操作数据集，中国具身智能开源代表作。"
+    }
+  ]
+}
