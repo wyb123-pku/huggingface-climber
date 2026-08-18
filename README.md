@@ -20,19 +20,30 @@ pip install -e .
 
 ## Usage
 
-```bash
-# embodied: full pipeline
-python tools/embodied/optimal_pipeline.py
+After `pip install -e .`:
 
-# trending: backfill last 30 days from the Wayback Machine
+```bash
+climber run embodied     # generate outputs/embodied/optimal_top10.json
+climber run pku          # generate outputs/pku/*.md
+climber run trending     # fetch 30 days of Wayback snapshots + build outputs/trending/index.html
+climber run all          # run the three pipelines in order
+```
+
+You can still call the underlying scripts directly (useful for non-editable installs or custom flags):
+
+```bash
+python tools/embodied/optimal_pipeline.py
 python tools/trending/scrape.py --days 30
 python tools/trending/build_web.py
-
-# pku: network fetch + verified ranking
-python tools/pku/fetch_network.py
 python tools/pku/pku_final.py
-python tools/pku/build_html.py
 ```
+
+## Preview
+
+| embodied | pku | trending |
+|---|---|---|
+| ![embodied top10](assets/preview_embodied.png) | ![pku network](assets/preview_pku.png) | ![trending history](assets/preview_trending.png) |
+| `outputs/embodied/leaderboard.html` | `outputs/pku/pku_network.html` | `outputs/trending/index.html` |
 
 ## Repository layout
 
@@ -48,7 +59,12 @@ tests/          unit tests
 
 ## Documentation
 
-- Embodied project analysis: [docs/coverage_analysis.md](docs/coverage_analysis.md), [docs/root_cause_analysis.md](docs/root_cause_analysis.md), [docs/process_report.md](docs/process_report.md)
+- **Embodied project**
+  - Full project record (six iteration rounds): [docs/embodied_project_record.md](docs/embodied_project_record.md)
+  - Process report & root-cause/coverage analysis: [docs/process_report.md](docs/process_report.md), [docs/root_cause_analysis.md](docs/root_cause_analysis.md), [docs/coverage_analysis.md](docs/coverage_analysis.md)
+- **PKU members project**
+  - Full project record (search strategy evolution): [docs/pku_project_record.md](docs/pku_project_record.md)
+  - P1→P2 co-design notes: [docs/pku_design.md](docs/pku_design.md)
 
 ## License
 
