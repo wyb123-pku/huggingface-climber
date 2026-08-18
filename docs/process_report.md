@@ -1,5 +1,10 @@
 # HF 具身智能 Top10 调研 — 全流程操作报告
 
+> **📦 仓库文件说明（开源整理时补充）**：本报告按原始项目的目录结构
+> （`crawl/`、`link/`、`web/`、`output/` 等）记录操作过程。开源整理后这些目录已合并为
+> `tools/embodied/` + `outputs/embodied/` + `data/`，报告中的旧路径仅作历史记录；
+> 定稿版流水线入口是 `tools/embodied/optimal_pipeline.py`。
+
 > 任务：统计 HuggingFace 上最火热的 10 个具身智能项目，找到开源 GitHub 链接与 HuggingFace 链接
 > 报告日期：2026-08-14　|　数据定稿日：2026-08-14　|　执行总时长：约 4 小时（含方案讨论）
 

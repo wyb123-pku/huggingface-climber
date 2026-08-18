@@ -4,10 +4,10 @@ import json, sqlite3, time, urllib.request, os, sys, datetime
 
 SEEDS = ["PKUWilliamYang","Lingaaaaaaa","zhwang4ai","jiaruz2","YuchuanTian",
          "fairyang","phython96","tyfeld","feifeiobama","BitStarWalkin"]
-# 项目根目录（本脚本位于 pipeline/ 下）：数据库写 db/，网页数据写 build/（供 build_html.py 内嵌）
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB   = os.path.join(ROOT, "db", "pku_network.db")
-JS   = os.path.join(ROOT, "build", "pku_network_data.js")
+# 仓库根目录（本脚本位于 tools/pku/ 下）：数据库写 data/（gitignore），网页数据写 data/（供 build_html.py 内嵌）
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DB   = os.path.join(ROOT, "data", "pku_network.db")
+JS   = os.path.join(ROOT, "data", "pku_network_data.js")
 
 # ---------- 限流网络层（唯一网络入口） ----------
 class Net:

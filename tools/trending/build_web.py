@@ -5,8 +5,8 @@ import os
 import sqlite3
 import datetime
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-DB = os.path.join(BASE, "hf_trending.db")
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录（本脚本在 tools/trending/ 下）
+DB = os.path.join(BASE, "data", "hf_trending.db")
 
 con = sqlite3.connect(DB)
 rows = con.execute("SELECT date, type, rank, name, snapshot FROM trending ORDER BY date, type, rank").fetchall()
@@ -99,7 +99,7 @@ html = """<!DOCTYPE html>
   </div>
 </div></header>
 <main class="wrap"><div id="content"></div></main>
-<footer>由 WorkBuddy 于 __TODAY__ 生成 · __NDAYS__ 天 × 3 类 × Top__TOPN__ = __NROWS__ 条记录 · hf_trending.db</footer>
+<footer>Generated on __TODAY__ · __NDAYS__ days × 3 types × Top__TOPN__ = __NROWS__ records · data/hf_trending.db</footer>
 <script>
 const RAW = __DATA__;
 const TYPES = [["model","Models","m",""],["dataset","Datasets","d","datasets/"],["space","Spaces","s","spaces/"]];
@@ -197,7 +197,8 @@ render();
 html = html.replace("__DATA__", payload).replace("__TODAY__", today) \
            .replace("__NDAYS__", str(n_days)).replace("__NROWS__", str(n_rows)) \
            .replace("__TOPN__", str(top_n))
-out = os.path.join(BASE, "index.html")
+out = os.path.join(BASE, "outputs", "trending", "index.html")
+os.makedirs(os.path.dirname(out), exist_ok=True)
 with open(out, "w", encoding="utf-8") as f:
     f.write(html)
 print("written:", out, len(html), "bytes")

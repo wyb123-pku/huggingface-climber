@@ -27,13 +27,13 @@ import json, urllib.request, urllib.parse, sqlite3, time, math, os
 from collections import defaultdict
 
 # ==================== 路径配置 ====================
-# BASE = 项目根目录。本脚本位于 crawl/ 子目录，向上找一级。
-# data/、output/、snapshot.db 都放在项目根目录，crawl/ link/ web/ 各脚本共享。
-# 所以把整个项目目录拷到别处即可运行，无需移动子脚本。
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(BASE, "data")       # 候选池数据目录（pool.json 在里面）
-OUTPUT = os.path.join(BASE, "output")   # 结果输出目录（optimal_top10.json）
-DB = os.path.join(BASE, "snapshot.db")  # 每日热度快照数据库（更权威的数据源）
+# ROOT = 仓库根目录。本脚本位于 tools/embodied/，向上三级。
+# 候选池在 data/，展示成品写 outputs/embodied/，快照库是 data/snapshot.db
+# （gitignore，由 daily_snapshot.py 生成）。
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA = os.path.join(ROOT, "data")                        # 候选池数据目录（pool.json 在里面）
+OUTPUT = os.path.join(ROOT, "outputs", "embodied")       # 结果输出目录（optimal_top10.json）
+DB = os.path.join(ROOT, "data", "snapshot.db")           # 每日热度快照数据库（更权威的数据源）
 HF = "https://huggingface.co/api"       # HuggingFace 官方 API 根地址
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}  # 伪装浏览器 UA，防被拒
 
@@ -456,6 +456,7 @@ def main():
     }
 
     out_path = os.path.join(OUTPUT, "optimal_top10.json")
+    os.makedirs(OUTPUT, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     print(f"\nSaved to {out_path}")
@@ -463,7 +464,7 @@ def main():
     # ---- [10] 与最初人工定稿版对比（仅打印，不回流不影响排名）----
     # 注意：这里读的 top10.json 是 8-14 的人工定稿版，只用来打印
     # "(was: xxx) -> CHANGED" 的对照信息，绝不参与任何计算。
-    orig_path = os.path.join(BASE, "archive", "data", "top10.json")  # 08-14 人工定稿已归档
+    orig_path = os.path.join(ROOT, "archive", "data", "top10.json")  # 08-14 人工定稿（可选归档，不存在则跳过对比）
     if os.path.exists(orig_path):
         orig = json.load(open(orig_path, encoding="utf-8"))
         orig_names = [p["name"].split(" (")[0] for p in orig["top10"]]

@@ -10,8 +10,8 @@ HuggingFace Trending 抓取器（参数化版）
     python scrape.py --from 2026-08-01 --to 2026-08-10
     python scrape.py --types model,space      # 只抓 model 和 space
 
-产出：hf_trending.db（表 trending: date/type/rank/name/snapshot）
-      meta.json（每天每类实际快照时间，便于核对）
+产出：data/hf_trending.db（表 trending: date/type/rank/name/snapshot）
+      data/meta.json（每天每类实际快照时间，便于核对）
 依赖：仅 Python 标准库（urllib / sqlite3 / re / json）
 """
 import argparse
@@ -24,9 +24,9 @@ import sqlite3
 import urllib.parse
 import urllib.request
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(BASE, "cache")
-DB = os.path.join(BASE, "hf_trending.db")  # 可被 --db 覆盖
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录（本脚本在 tools/trending/ 下）
+CACHE = os.path.join(BASE, "data", "cache")
+DB = os.path.join(BASE, "data", "hf_trending.db")  # 可被 --db 覆盖
 
 TYPES = ["model", "dataset", "space"]
 PATH_MAP = {"model": "models", "dataset": "datasets", "space": "spaces"}
@@ -219,7 +219,7 @@ def main():
             except Exception as e:
                 print(date, t, "p2 FAIL", e)
 
-    with open(os.path.join(BASE, "meta.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(BASE, "data", "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
     total = con.execute("SELECT COUNT(*) FROM trending").fetchone()[0]
     print(f"\n完成：{total} 行 · 日期 {dates[0]}~{dates[-1]} · DB={db_path}")

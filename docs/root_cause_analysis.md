@@ -1,5 +1,9 @@
 # 根因分析报告：为什么筛选过程出现大量错漏
 
+> **📦 仓库文件说明（开源整理时补充）**：文中的 `embodied_top10/data/pool.json` 即本仓库
+> `data/pool.json`（开源整理时去掉旧项目前缀），其余未入库的中间产物（`data/raw.json` 等）
+> 可用 `tools/embodied/` 下的定稿流水线重新生成。
+
 > 基于 embodied_top10/data/pool.json（6606 条 HF 数据）的真实标签分布分析
 
 ---

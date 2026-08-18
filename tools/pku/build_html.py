@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
 """把 d3.min.js + pku_network_data.js 内嵌进自包含 HTML 网页"""
-import json, os
+import json, os, sys
 
-# 项目根目录（本脚本位于 pipeline/ 下）：D3 与数据读 build/，网页写 output/
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D3   = os.path.join(ROOT, "build", "d3.min.js")
-DATA = os.path.join(ROOT, "build", "pku_network_data.js")
-OUT  = os.path.join(ROOT, "output", "pku_network.html")
+# 仓库根目录（本脚本位于 tools/pku/ 下）：D3 读 third-party/，数据读 data/（fetch_network.py 生成），网页写 outputs/pku/
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+D3   = os.path.join(ROOT, "third-party", "d3.min.js")
+DATA = os.path.join(ROOT, "data", "pku_network_data.js")
+OUT  = os.path.join(ROOT, "outputs", "pku", "pku_network.html")
+
+if not os.path.exists(DATA):
+    sys.exit(f"[build_html] 缺少 {DATA}\n请先运行 python tools/pku/fetch_network.py 生成网络数据。")
+if not os.path.exists(D3):
+    sys.exit(f"[build_html] 缺少 {D3}（third-party/d3.min.js）")
 
 d3js = open(D3, encoding="utf-8").read()
 datajs = open(DATA, encoding="utf-8").read()
@@ -109,7 +114,7 @@ HTML = """<!DOCTYPE html>
     2) <b>入度</b>（被关注次数）：种子 = 其 HF 粉丝总数；邻居 = 被几个种子关注（0–10）。<br>
     3) <b>出度</b>（关注次数）：种子 = 其 HF 关注列表总数；邻居未采集其关注列表，按 0 计。<br>
     4) 榜单按降序取 Top10；种子行底色粉红标记。<br>
-    5) 数据源：HF API（/users/{u}/following、/users/{u}/followers），抓取于 {ts}，存储于 <code>pku_network.db</code>（SQLite：nodes / edges 表）。
+    5) 数据源：HF API（/users/{u}/following、/users/{u}/followers），抓取于 {ts}，存储于 <code>data/pku_network.db</code>（SQLite：nodes / edges 表）。
   </div>
 </div>
 <div class="tip" id="tip"></div>

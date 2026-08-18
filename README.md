@@ -39,10 +39,9 @@ python tools/pku/build_html.py
 ```
 climber/        reusable Python package (CLI)
 tools/          workflow entry points per sub-project (embodied / pku / trending)
-configs/        versioned run configurations
 data/           human-curated datasets (tracked) — generated data is gitignored
 outputs/        showcase deliverables (latest run tracked)
-docs/           analysis reports
+docs/           analysis reports from the original research
 third-party/    vendored external code (d3.v7)
 tests/          unit tests
 ```

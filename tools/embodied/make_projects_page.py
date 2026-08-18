@@ -21,9 +21,9 @@ make_projects_page.py —— 从 SQLite 渲染"HF 具身智能 Top10"展示网�
 """
 import json, os, sqlite3, html
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 项目根目录（本脚本在 web/ 下）
-OUTPUT = os.path.join(BASE, "output")
-DB = os.path.join(BASE, "snapshot.db")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录（本脚本在 tools/embodied/ 下）
+OUTPUT = os.path.join(ROOT, "outputs", "embodied")
+DB = os.path.join(ROOT, "data", "snapshot.db")
 
 # 排名徽章配色（前 3 名金银铜，其余蓝色系渐变）
 RANK_COLORS = [

@@ -29,9 +29,9 @@ build_projects_db.py —— 把榜单结果 + 双链接写进 SQLite（top10_pro
 """
 import json, os, sqlite3, time
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 项目根目录（本脚本在 link/ 下）
-OUTPUT = os.path.join(BASE, "output")
-DB = os.path.join(BASE, "snapshot.db")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录（本脚本在 tools/embodied/ 下）
+OUTPUT = os.path.join(ROOT, "outputs", "embodied")
+DB = os.path.join(ROOT, "data", "snapshot.db")
 
 # ==================== 人工核验的双链接表 ====================
 # gh 链接全部经 GitHub API 核验过（2026-08-18，HTTP 200）。

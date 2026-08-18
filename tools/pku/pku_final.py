@@ -28,8 +28,8 @@ import requests
 # ---------------- 参数（全部在此） ----------------
 TOP_N = 30                  # 榜单人数
 VERIFY_FLOOR = 5            # 人工判定粉丝下限
-# 项目根目录（本脚本位于 pipeline/ 下）：数据/缓存/报告均按分类目录读写
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 仓库根目录（本脚本位于 tools/pku/ 下）：数据/缓存读 data/，报告写 outputs/pku/
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CACHE_FILE = os.path.join(ROOT, "data", ".final_cache.json")
 UA = "pku-final/2.0 (local research script)"
 
@@ -413,7 +413,8 @@ def main():
     A("- PekingU(80%)/PKU-Alignment(75%)/pkuAI4M(93%)/PKU(0%)/PKU-TANGENT(0%)/BIGAI(0%)/pkuschool(0%) 组织成员 → 一律进待人工判定")
     A("- 粉丝 < 5 不计榜：Top30 边界实测在 5 粉（第 30/31 名并列 5 粉）")
 
-    out = os.path.join(ROOT, "output", f"pku_final_report_{time.strftime('%Y%m%d-%H%M')}.md")
+    out = os.path.join(ROOT, "outputs", "pku", f"pku_final_report_{time.strftime('%Y%m%d-%H%M')}.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write("\n".join(lines))
     print(f"\n已写入 {out}")
     print("主榜前 10：")

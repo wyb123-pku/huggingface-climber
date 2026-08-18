@@ -4,9 +4,9 @@
 """
 import json, os, sqlite3, datetime
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 项目根目录（本脚本在 web/ 下）
-OUT = os.path.join(HERE, "output")
-DB = os.path.join(HERE, "snapshot.db")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录（本脚本在 tools/embodied/ 下）
+OUT = os.path.join(ROOT, "outputs", "embodied")
+DB = os.path.join(ROOT, "data", "snapshot.db")
 TOP10_JSON = os.path.join(OUT, "optimal_top10.json")
 HTML_OUT = os.path.join(OUT, "leaderboard.html")
 

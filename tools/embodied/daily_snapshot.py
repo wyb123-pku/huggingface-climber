@@ -10,9 +10,9 @@
 import json, os, sqlite3, time, urllib, urllib.request, urllib.parse, datetime
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 项目根目录（本脚本在 crawl/ 下）
-DB = os.path.join(HERE, "snapshot.db")
-OUT = os.path.join(HERE, "output")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 仓库根目录（本脚本在 tools/embodied/ 下）
+DB = os.path.join(ROOT, "data", "snapshot.db")            # 生成数据，不入库（.gitignore）
+OUT = os.path.join(ROOT, "outputs", "embodied")           # 展示成品目录
 TOP10_JSON = os.path.join(OUT, "optimal_top10.json")  # 纯 HF 口径的每日榜单（旧 top10.json 已归档）
 DATE = datetime.datetime.now().strftime("%Y-%m-%d")
 
