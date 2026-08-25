@@ -20,6 +20,11 @@ class TestPackage(unittest.TestCase):
             main(["run", "--help"])
         self.assertEqual(ctx.exception.code, 0)
 
+    def test_cli_demo_help(self):
+        with self.assertRaises(SystemExit) as ctx:
+            main(["demo", "--help"])
+        self.assertEqual(ctx.exception.code, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
